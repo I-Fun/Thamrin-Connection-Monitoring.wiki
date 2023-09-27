@@ -40,7 +40,7 @@ header. For example, here is a request made with curl to the `metrics`
 endpoint.
 
 ```
-curl -u":<key>" uptime.kuma/metrics
+curl -u":<key>" localhost:5001/metrics
 ```
 
 Note, the `:` is required before the key as basic authentication
@@ -50,11 +50,11 @@ make use of the username field.
 Here is an example config for Prometheus:
 
 ```
-  - job_name: 'uptime'
+  - job_name: 'tcm'
     scrape_interval: 30s
     scheme: http
     static_configs:
-      - targets: ['uptime.url']
+      - targets: ['localhost:5001']
     basic_auth: 
       password: <api key>
 ```
